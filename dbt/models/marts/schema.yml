@@ -1,0 +1,20 @@
+version: 2
+
+models:
+  - name: station_utilization
+    description: Hourly average bike/stand availability per station.
+    columns:
+      - name: station_number
+        tests:
+          - not_null
+      - name: hour
+        tests:
+          - not_null
+
+  - name: avg_availability_by_hour
+    description: City-wide average availability by hour of day, across all observed days.
+    columns:
+      - name: hour_of_day
+        tests:
+          - not_null
+          - unique

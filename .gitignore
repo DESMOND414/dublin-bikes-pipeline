@@ -1,0 +1,12 @@
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+.env
+
+# dbt-duckdb local artifacts
+dbt/target/
+dbt/logs/
+dbt/dbt_packages/
+data/dublin_bikes.duckdb

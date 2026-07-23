@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: stg_station_status
+    description: One row per station per ingestion run (every ~10 minutes).
+    columns:
+      - name: station_number
+        description: JCDecaux station identifier.
+        tests:
+          - not_null
+      - name: fetched_at
+        tests:
+          - not_null
+      - name: available_bikes
+        tests:
+          - not_null

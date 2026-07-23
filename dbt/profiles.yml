@@ -1,0 +1,7 @@
+dublin_bikes:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "../data/dublin_bikes.duckdb"
+      threads: 4

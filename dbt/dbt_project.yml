@@ -1,0 +1,17 @@
+name: "dublin_bikes"
+version: "1.0.0"
+config-version: 2
+profile: "dublin_bikes"
+
+model-paths: ["models"]
+target-path: "target"
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  dublin_bikes:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table
