@@ -51,7 +51,9 @@ def fetch_stations() -> list[dict]:
 def to_rows(stations: list[dict], fetched_at: str) -> list[dict]:
     rows = []
     for s in stations:
-        position = s.get("position", {})
+        position = s.get("position") or {}
+        main_stands = s.get("mainStands") or {}
+        availabilities = main_stands.get("availabilities") or {}
         rows.append(
             {
                 "fetched_at": fetched_at,
@@ -60,15 +62,11 @@ def to_rows(stations: list[dict], fetched_at: str) -> list[dict]:
                 "address": s.get("address"),
                 "lat": position.get("latitude"),
                 "lng": position.get("longitude"),
-                "bike_stands": s.get("total_stands", {}).get("capacity"),
-                "available_bike_stands": s.get("main_stands", {})
-                .get("availabilities", {})
-                .get("stands"),
-                "available_bikes": s.get("main_stands", {})
-                .get("availabilities", {})
-                .get("bikes"),
+                "bike_stands": main_stands.get("capacity"),
+                "available_bike_stands": availabilities.get("stands"),
+                "available_bikes": availabilities.get("bikes"),
                 "status": s.get("status"),
-                "last_update": s.get("last_update"),
+                "last_update": s.get("lastUpdate"),
             }
         )
     return rows
